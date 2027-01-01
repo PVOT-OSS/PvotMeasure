@@ -108,7 +108,7 @@ fun LevelComponent(
         modifier =
             modifier
                 .fillMaxSize()
-                .background(lerp(colors.background, colors.levelBackground, levelProgress))
+                .background(lerp(colors.background, colors.levelBackground, levelProgress)),
     ) {
         // Gone by the halfway point so the grid never shows over the level colour
         LevelGrid(

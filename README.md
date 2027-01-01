@@ -65,8 +65,9 @@ Bug reports and pull requests are welcome on
 to reproduce it, the app version and your device and Android version.
 
 Sign off your commits (`git commit -s`, [DCO](https://developercertificate.org/)). Every file
-carries an SPDX header; CI runs [REUSE](https://reuse.software/) and
-[pre-commit](https://pre-commit.com/) checks on each pull request. UI changes follow the
+carries an SPDX header; CI runs [REUSE](https://reuse.software/),
+[pre-commit](https://pre-commit.com/) and `./gradlew spotlessCheck` on each pull request.
+`./gradlew spotlessApply` fixes formatting. UI changes follow the
 [Pvot design system](https://github.com/PVOT-OSS/PvotLib/blob/main/docs/GUIDE.md).
 
 ## Credits

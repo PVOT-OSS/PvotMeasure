@@ -227,7 +227,7 @@ internal fun MeasureCamera(
         val lastChain = chains.lastOrNull().orEmpty()
         val total =
             measureChainMeters(
-                if (live != null && liveFrom != null) activePoints + live else lastChain
+                if (live != null && liveFrom != null) activePoints + live else lastChain,
             )
         val liveMeters =
             if (live != null && liveFrom != null) measureDistanceMeters(liveFrom, live) else null
@@ -260,7 +260,7 @@ internal fun MeasureCamera(
                     .padding(
                         top =
                             WindowInsets.statusBars.asPaddingValues().calculateTopPadding() +
-                                PvotSpacing.L
+                                PvotSpacing.L,
                     )
                     .padding(horizontal = PvotSpacing.L),
         )
@@ -466,10 +466,9 @@ private const val LOG_TAG = "MeasureCamera"
  * accuracy.
  */
 private fun logPoint(p: Position, source: String, previous: Position?) {
-    val segment =
-        previous?.let {
-            String.format(Locale.ROOT, ", segment %.3f m", measureDistanceMeters(it, p))
-        }
+    val segment = previous?.let {
+        String.format(Locale.ROOT, ", segment %.3f m", measureDistanceMeters(it, p))
+    }
     Log.d(
         LOG_TAG,
         String.format(Locale.ROOT, "Point at (%.3f, %.3f, %.3f) m from %s", p.x, p.y, p.z, source) +
@@ -484,11 +483,12 @@ private fun Pose.toPosition(): Position = Position(tx(), ty(), tz())
  * since its depth is the least reliable, so the reticle waits for a better read.
  */
 private fun hitTestCenter(frame: Frame, x: Float, y: Float): AimHit? {
-    val hits =
-        runCatching { frame.hitTest(x, y) }
-            .getOrNull()
-            .orEmpty()
-            .filter { it.trackable.trackingState == TrackingState.TRACKING }
+    val hits = runCatching {
+        frame.hitTest(x, y)
+    }
+        .getOrNull()
+        .orEmpty()
+        .filter { it.trackable.trackingState == TrackingState.TRACKING }
     hits
         .firstOrNull { hit ->
             val plane = hit.trackable as? Plane

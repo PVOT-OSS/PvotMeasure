@@ -94,7 +94,7 @@ fun MeasureAppNavBar(preferences: AppPreferences) {
             modifier =
                 Modifier.fillMaxSize()
                     .pvotGlassBackdrop(backdrop)
-                    .background(MaterialTheme.colorScheme.background)
+                    .background(MaterialTheme.colorScheme.background),
         ) {
             val screenModifier =
                 Modifier.fillMaxSize()

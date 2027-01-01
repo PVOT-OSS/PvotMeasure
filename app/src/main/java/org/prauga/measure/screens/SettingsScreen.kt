@@ -29,7 +29,7 @@ fun SettingsScreen(preferences: AppPreferences, modifier: Modifier = Modifier) {
             PvotScreenDefaults.contentPadding(
                 top =
                     PvotScreenDefaults.TopPadding +
-                        WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+                        WindowInsets.statusBars.asPaddingValues().calculateTopPadding(),
             ),
     ) {
         item {

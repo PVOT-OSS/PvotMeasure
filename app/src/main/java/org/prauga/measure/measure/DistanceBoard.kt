@@ -52,7 +52,7 @@ data class DistanceBoard<P>(val chains: List<DistanceChain<P>> = emptyList()) {
         val last = chains.lastOrNull() ?: return this
         val shorter = last.copy(points = last.points.dropLast(1), ended = false)
         return copy(
-            chains = chains.dropLast(1) + listOfNotNull(shorter.takeIf { it.points.isNotEmpty() })
+            chains = chains.dropLast(1) + listOfNotNull(shorter.takeIf { it.points.isNotEmpty() }),
         )
     }
 
