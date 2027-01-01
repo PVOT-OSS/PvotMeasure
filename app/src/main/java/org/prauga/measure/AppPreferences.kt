@@ -21,7 +21,7 @@ class AppPreferences(context: Context) {
     /** Liquid glass at full strength when on, the frosted look when off. */
     var liquidGlass by
         mutableStateOf(
-            prefs.getBoolean(KEY_LIQUID_GLASS, PvotGlassDefaults.defaultIntensity() > 0f)
+            prefs.getBoolean(KEY_LIQUID_GLASS, PvotGlassDefaults.defaultIntensity() > 0f),
         )
         private set
 
@@ -36,7 +36,7 @@ class AppPreferences(context: Context) {
             prefs.getBoolean(
                 KEY_IMPERIAL,
                 MeasureUnitSystem.forLocale(Locale.getDefault()) == MeasureUnitSystem.Imperial,
-            )
+            ),
         )
         private set
 

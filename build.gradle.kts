@@ -5,6 +5,40 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.spotless)
+}
+
+val generated = listOf("**/build/**", ".gradle/**", ".kotlin/**", ".idea/**", "**/dependencies/**")
+
+fun sources(vararg patterns: String) =
+    fileTree(rootDir) {
+        include(*patterns)
+        exclude(generated)
+    }
+
+spotless {
+    kotlin {
+        target(sources("**/*.kt"))
+        ktfmt().kotlinlangStyle()
+    }
+    kotlinGradle {
+        target(sources("**/*.gradle.kts"))
+        ktfmt().kotlinlangStyle()
+    }
+    format("text") {
+        target(
+            sources(
+                "**/*.md",
+                "**/*.xml",
+                "**/*.toml",
+                "**/*.properties",
+                "**/.gitignore",
+                "**/*.pro",
+            ),
+        )
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
 }
 
 ext {

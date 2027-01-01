@@ -55,7 +55,7 @@ fun MeasureScreen(unitSystem: MeasureUnitSystem, modifier: Modifier = Modifier) 
     var cameraGranted by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                PackageManager.PERMISSION_GRANTED
+                PackageManager.PERMISSION_GRANTED,
         )
     }
     val requestCamera =
